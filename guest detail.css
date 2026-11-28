@@ -1,0 +1,1135 @@
+/* ==================== RESET & VARIABEL ==================== */
+:root {
+    --primary-blue: #1649e5;
+    --primary-hover: #1d4ed8;
+    --banner-blue: #1e56a0;
+    --dark-footer: #181a1f;
+    --text-dark: #111827;
+    --text-muted: #6b7280;
+    --border-light: #e5e7eb;
+    --border-blue: #93c5fd;
+    --star-yellow: #f59e0b;
+    --bg-page: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==================== 1. NAVBAR & LOGO ==================== */
+.navbar {
+    border-bottom: 1px solid var(--border-light);
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    position: relative;
+}
+
+/* Gaya Logo Utama di Navbar (Gelap ke Cokelat Emas) */
+.brand-logo {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-style: italic;
+    font-weight: 900;
+    line-height: 0.95;
+    user-select: none;
+}
+
+.logo-rads {
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #111111 35%, #b45309 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-garage {
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #d97706 0%, #111111 65%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-sub {
+    align-self: flex-end;
+    font-size: 8px;
+    font-weight: 800;
+    color: #4b5563;
+    letter-spacing: 0.6px;
+    margin-top: 1px;
+}
+
+/* Menu Beranda & Produk Terkunci di Tengah */
+.nav-links {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-links a.active {
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 15px;
+    color: #111827;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.icon-btn:hover {
+    color: var(--primary-blue);
+}
+
+.btn-primary-nav {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.btn-primary-nav:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Kotak Search Kapsul */
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 6px 8px;
+    transition: all 0.25s ease;
+    background: transparent;
+}
+
+.search-box.open {
+    border-color: #d1d5db;
+    padding: 6px 14px;
+    background: #ffffff;
+}
+
+.search-trigger {
+    background: none;
+    border: none;
+    font-size: 15px;
+    color: #111827;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-trigger:hover {
+    color: var(--primary-blue);
+}
+
+.search-box input {
+    width: 0;
+    opacity: 0;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: var(--text-dark);
+    background: transparent;
+    transition: all 0.25s ease;
+    padding: 0;
+}
+
+.search-box.open input {
+    width: 160px;
+    opacity: 1;
+    margin-left: 8px;
+}
+
+.search-box input::placeholder {
+    color: #9ca3af;
+}
+
+/* ==================== 2. DETAIL PRODUK ==================== */
+.product-detail-section {
+    display: grid;
+    grid-template-columns: 340px 1fr 270px;
+    gap: 28px;
+    padding: 36px 0 48px;
+    align-items: start;
+}
+
+/* Galeri Kiri */
+.main-image-box {
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: #f9fafb;
+}
+
+.main-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: 0.2s;
+}
+
+.thumb.active, .thumb:hover {
+    border-color: var(--primary-blue);
+    opacity: 1;
+}
+
+/* Info Tengah */
+.product-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+.price-rating-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.product-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.rating-summary-pill {
+    text-align: right;
+    font-size: 12px;
+}
+
+.badge-star {
+    display: inline-block;
+    background: #f3f4f6;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.badge-star i {
+    color: var(--star-yellow);
+}
+
+.sold-text {
+    display: block;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.variant-label {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.variant-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.variant-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--border-blue);
+    background: #ffffff;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.variant-btn img {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+}
+
+.variant-btn.active {
+    border: 2px solid var(--primary-blue);
+    background: #eff6ff;
+    font-weight: 600;
+}
+
+.detail-tabs {
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 12px;
+}
+
+.tab-active {
+    display: inline-block;
+    color: var(--primary-blue);
+    font-weight: 600;
+    font-size: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary-blue);
+}
+
+.description-card {
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 20px;
+    font-size: 13px;
+    color: #374151;
+}
+
+.description-card ul {
+    list-style: none;
+}
+
+/* Sidebar Kanan */
+.order-sidebar {
+    position: sticky;
+    top: 90px;
+}
+
+.quantity-card {
+    border: 1px solid var(--primary-blue);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 14px;
+}
+
+.quantity-card h3 {
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.selected-variant-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.selected-variant-preview img {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid var(--border-light);
+}
+
+.qty-control-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.qty-stepper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-blue);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.qty-stepper button {
+    background: none;
+    border: none;
+    width: 28px;
+    height: 28px;
+    color: var(--primary-blue);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.qty-stepper input {
+    width: 36px;
+    text-align: center;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stock-info {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.subtotal-box {
+    text-align: right;
+}
+
+.old-price {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.subtotal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.subtotal-row span {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.subtotal-row strong {
+    font-size: 16px;
+}
+
+.btn-outline-cart, .btn-solid-buy {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    transition: 0.2s;
+}
+
+.btn-outline-cart {
+    border: 1px solid var(--primary-blue);
+    color: var(--primary-blue);
+    background: #ffffff;
+}
+
+.btn-outline-cart:hover {
+    background: #eff6ff;
+}
+
+.btn-solid-buy {
+    background: var(--primary-blue);
+    color: #ffffff;
+    border: 1px solid var(--primary-blue);
+}
+
+.btn-solid-buy:hover {
+    background: var(--primary-hover);
+}
+
+/* ==================== 3. ULASAN PEMBELI ==================== */
+.reviews-section {
+    padding: 20px 0 50px;
+}
+
+.section-heading {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+}
+
+.rating-banner {
+    background-color: var(--banner-blue);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 22px 32px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    box-shadow: 0 4px 12px rgba(30, 86, 160, 0.2);
+}
+
+.big-score {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.big-score i {
+    color: var(--star-yellow);
+    font-size: 26px;
+}
+
+.big-score span {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.rating-score-box p {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-left: 34px;
+}
+
+.rating-bars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 220px);
+    gap: 8px 32px;
+}
+
+.bar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bar-item .stars {
+    color: var(--star-yellow);
+    font-size: 11px;
+    width: 55px;
+    text-align: right;
+}
+
+.progress-track {
+    flex: 1;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--star-yellow);
+    border-radius: 999px;
+}
+
+/* Bar Tulis Ulasan (Bintang Interaktif + Kapsul + Pesawat Kertas + Avatar) */
+.write-review-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0 30px;
+}
+
+.star-picker {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.star-picker i {
+    color: #d1d5db;
+    transition: color 0.15s, transform 0.1s;
+}
+
+.star-picker i.active {
+    color: #ff9f43;
+}
+
+.star-picker i:hover {
+    transform: scale(1.15);
+}
+
+.write-review-bar input {
+    flex: 1;
+    height: 36px;
+    border: 1.5px solid #1e56a0;
+    border-radius: 999px;
+    padding: 0 18px;
+    font-size: 13px;
+    color: var(--text-dark);
+    outline: none;
+    background: #ffffff;
+}
+
+.write-review-bar input:focus {
+    box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.12);
+}
+
+.send-review-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: #1e56a0;
+    color: #ffffff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.send-review-btn:hover {
+    background-color: #164078;
+}
+
+.user-review-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #9ca3af;
+    background-color: #f3f4f6;
+    color: #d1d5db;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Daftar Ulasan */
+.review-item {
+    display: flex;
+    gap: 14px;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.reviewer-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    flex-shrink: 0;
+}
+
+.review-stars {
+    color: var(--star-yellow);
+    font-size: 14px;
+}
+
+.review-meta, .review-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.review-text {
+    font-size: 13px;
+    margin: 6px 0 12px;
+    color: #374151;
+}
+
+.review-photos {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.review-photos img {
+    width: 170px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.center-action {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.link-see-more {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.link-see-more:hover {
+    color: var(--primary-blue);
+}
+
+/* ==================== 4. REKOMENDASI PRODUK ==================== */
+.recommendations-section {
+    padding: 10px 0 70px;
+}
+
+.section-heading-normal {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.card-img {
+    aspect-ratio: 1 / 1;
+    background: #f9fafb;
+    padding: 10px;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card-body {
+    padding: 12px 14px 16px;
+}
+
+.card-body h3 {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    height: 36px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.card-price {
+    color: var(--primary-blue);
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.star-pill {
+    background: #f3f4f6;
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #111827;
+    font-weight: 600;
+}
+
+.btn-see-more-box {
+    display: inline-block;
+    border: 1px solid var(--border-light);
+    padding: 10px 60px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 14px;
+    transition: 0.2s;
+}
+
+.btn-see-more-box:hover {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+/* ==================== 4. FOOTER ==================== */
+.site-footer {
+    background-color: #181a1f;
+    color: #9ca3af;
+    padding: 60px 0 36px;
+    font-size: 13px;
+}
+
+.footer-newsletter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+}
+
+.newsletter-text h2 {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.newsletter-text p {
+    font-style: italic;
+    font-size: 14px;
+    max-width: 440px;
+}
+
+.newsletter-form {
+    display: flex;
+    background: #ffffff;
+    padding: 5px;
+    border-radius: 999px;
+    width: 100%;
+    max-width: 380px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    outline: none;
+    font-size: 13px;
+}
+
+.newsletter-form button {
+    background: var(--primary-blue);
+    color: #ffffff;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr;
+    gap: 30px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid #2d3139;
+}
+
+.footer-logo .logo-rads {
+    background: linear-gradient(90deg, #e5e7eb 35%, #f3d299 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 22px;
+}
+
+.footer-logo .logo-garage {
+    background: linear-gradient(90deg, #f5b963 0%, #f3f4f6 65%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 22px;
+}
+
+.footer-logo .logo-sub {
+    color: #e5e7eb;
+}
+
+.footer-brand p {
+    margin: 16px 0 20px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.social-icons a {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #2b2f38;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.social-icons a:hover {
+    background: var(--primary-blue);
+}
+
+.footer-col h4 {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.footer-col a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.payment-badges {
+    display: flex;
+    gap: 8px;
+}
+
+.payment-badges span {
+    background: #2b2f38;
+    color: #d1d5db;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 992px) {
+    .product-detail-section {
+        grid-template-columns: 1fr;
+    }
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .rating-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+
+/* ==================== POPUP HOVER NOTIFIKASI NAVBAR ==================== */
+.notif-hover-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 0; /* Jembatan hover agar popup tidak langsung hilang saat kursor turun */
+}
+
+/* Angka Merah Kecil di Ikon Lonceng */
+.notif-badge {
+    position: absolute;
+    top: 2px;
+    right: -6px;
+    background-color: #ef4444;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Kotak Popup Melayang */
+.notif-dropdown {
+    position: absolute;
+    top: 100%;
+    right: -60px;
+    width: 340px;
+    background-color: #ffffff;
+    border: 1px solid #3b66d4;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    z-index: 999;
+    overflow: hidden;
+
+    /* Tersembunyi secara default */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+}
+
+/* Munculkan kotak saat kursor diarahkan ke wrapper */
+.notif-hover-wrapper:hover .notif-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Header Kotak Popup */
+.notif-dropdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.notif-dropdown-header a {
+    font-size: 11px;
+    font-weight: 600;
+    color: #1649e5;
+}
+
+.notif-dropdown-header a:hover {
+    text-decoration: underline;
+}
+
+/* Daftar Isi Popup */
+.notif-dropdown-body {
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.mini-notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f3f4f6;
+    transition: background-color 0.2s;
+}
+
+.mini-notif-item:last-child {
+    border-bottom: none;
+}
+
+.mini-notif-item:hover {
+    background-color: #eff6ff;
+}
+
+.mini-notif-item img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.mini-notif-text strong {
+    display: block;
+    font-size: 12px;
+    color: #111827;
+    margin-bottom: 2px;
+}
+
+.mini-notif-text p {
+    font-size: 11px;
+    color: #6b7280;
+    line-height: 1.4;
+}
+
+/* Menyembunyikan ulasan tambahan sebelum tombol diklik */
+.hidden-reviews {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+/* Saat kelas .show aktif, ulasan tambahan akan muncul */
+.hidden-reviews.show {
+    display: flex;
+    animation: fadeInReview 0.3s ease;
+}
+
+@keyframes fadeInReview {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Styling Tombol Lihat Lainnya */
+.review-more-wrapper {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.btn-lihat-lainnya {
+    background: #ffffff;
+    border: 1.5px solid var(--border-blue, #3b66d4);
+    color: var(--primary-blue, #1649e5);
+    padding: 8px 24px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-lihat-lainnya:hover {
+    background: #eff6ff;
+}

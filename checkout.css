@@ -1,0 +1,881 @@
+/* ==================== RESET & VARIABEL ==================== */
+:root {
+    --primary-blue: #1649e5;
+    --primary-hover: #1d4ed8;
+    --border-blue: #3b66d4;
+    --dark-footer: #181a1f;
+    --text-dark: #111827;
+    --text-muted: #6b7280;
+    --border-light: #e5e7eb;
+    --bg-page: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* ==================== 1. NAVBAR ==================== */
+.navbar {
+    border-bottom: 1px solid var(--border-light);
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    position: relative;
+}
+
+.brand-logo {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-style: italic;
+    font-weight: 900;
+    line-height: 0.95;
+    user-select: none;
+}
+
+.logo-rads {
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #111111 35%, #b45309 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-garage {
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #d97706 0%, #111111 65%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-sub {
+    align-self: flex-end;
+    font-size: 8px;
+    font-weight: 800;
+    color: #4b5563;
+    letter-spacing: 0.6px;
+    margin-top: 1px;
+}
+
+.nav-links {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-links a.active {
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 15px;
+    color: #111827;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.icon-btn:hover {
+    color: var(--primary-blue);
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 6px 8px;
+    transition: all 0.25s ease;
+}
+
+.search-box.open {
+    border-color: #d1d5db;
+    padding: 6px 14px;
+    background: #ffffff;
+}
+
+.search-trigger {
+    background: none;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.search-box input {
+    width: 0;
+    opacity: 0;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    transition: all 0.25s ease;
+}
+
+.search-box.open input {
+    width: 150px;
+    opacity: 1;
+    margin-left: 8px;
+}
+
+/* ==================== POPUP HOVER NOTIFIKASI NAVBAR ==================== */
+.notif-hover-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 0; /* Jembatan hover agar popup tidak langsung hilang saat kursor turun */
+}
+
+/* Angka Merah Kecil di Ikon Lonceng */
+.notif-badge {
+    position: absolute;
+    top: 2px;
+    right: -6px;
+    background-color: #ef4444;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Kotak Popup Melayang */
+.notif-dropdown {
+    position: absolute;
+    top: 100%;
+    right: -60px;
+    width: 340px;
+    background-color: #ffffff;
+    border: 1px solid #3b66d4;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    z-index: 999;
+    overflow: hidden;
+
+    /* Tersembunyi secara default */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+}
+
+/* Munculkan kotak saat kursor diarahkan ke wrapper */
+.notif-hover-wrapper:hover .notif-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Header Kotak Popup */
+.notif-dropdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.notif-dropdown-header a {
+    font-size: 11px;
+    font-weight: 600;
+    color: #1649e5;
+}
+
+.notif-dropdown-header a:hover {
+    text-decoration: underline;
+}
+
+/* Daftar Isi Popup */
+.notif-dropdown-body {
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.mini-notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f3f4f6;
+    transition: background-color 0.2s;
+}
+
+.mini-notif-item:last-child {
+    border-bottom: none;
+}
+
+.mini-notif-item:hover {
+    background-color: #eff6ff;
+}
+
+.mini-notif-item img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.mini-notif-text strong {
+    display: block;
+    font-size: 12px;
+    color: #111827;
+    margin-bottom: 2px;
+}
+
+.mini-notif-text p {
+    font-size: 11px;
+    color: #6b7280;
+    line-height: 1.4;
+}
+
+/* ==================== 2. KONTEN UTAMA CHECKOUT ==================== */
+.checkout-main-container {
+    padding: 36px 20px 56px;
+    flex: 1;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.checkout-left, .checkout-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Base Card Berbingkai Biru */
+.checkout-card {
+    background: #ffffff;
+    border: 1.2px solid var(--border-blue);
+    border-radius: 16px;
+    padding: 20px 24px;
+}
+
+/* Kartu Alamat */
+.address-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.location-icon {
+    color: var(--primary-blue);
+    font-size: 15px;
+}
+
+.address-detail {
+    font-size: 12px;
+    color: #9ca3af;
+    padding-left: 24px;
+    line-height: 1.5;
+}
+
+/* Kartu Produk & Pengiriman */
+.checkout-product-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.checkout-product-item:last-child {
+    margin-bottom: 20px;
+}
+
+.checkout-product-item img {
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--border-light);
+    flex-shrink: 0;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-info h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.4;
+    margin-bottom: 3px;
+}
+
+.item-variant {
+    display: block;
+    font-size: 11px;
+    color: #9ca3af;
+    margin-bottom: 8px;
+}
+
+.item-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+/* Qty Stepper */
+.qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-blue);
+    border-radius: 8px;
+    overflow: hidden;
+    height: 28px;
+}
+
+.qty-stepper button {
+    width: 26px;
+    height: 100%;
+    background: #ffffff;
+    border: none;
+    color: var(--primary-blue);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.qty-stepper button:hover {
+    background: #eff6ff;
+}
+
+.qty-stepper input {
+    width: 30px;
+    height: 100%;
+    border: none;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-blue);
+    outline: none;
+}
+
+/* Kotak Metode Pengiriman */
+.shipping-box {
+    border: 1px solid var(--border-blue);
+    border-radius: 12px;
+    padding: 16px 20px;
+}
+
+.shipping-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 4px;
+}
+
+.shipping-promo {
+    font-size: 12px;
+    color: #16a34a;
+    margin-bottom: 14px;
+}
+
+.shipping-option {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.shipping-option strong {
+    font-size: 12px;
+    color: var(--text-dark);
+}
+
+.shipping-cost, .shipping-eta {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+/* Kartu Tambahkan Produk Lain */
+.upsell-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.upsell-header h3 {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.upsell-header a {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+.upsell-header a:hover {
+    color: var(--primary-blue);
+}
+
+.upsell-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.upsell-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--border-blue);
+    border-radius: 12px;
+    padding: 10px 12px;
+    position: relative;
+}
+
+.upsell-item img {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.upsell-info {
+    flex: 1;
+    padding-right: 26px;
+}
+
+.upsell-info h4 {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.35;
+    margin-bottom: 6px;
+}
+
+.upsell-price {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.upsell-sold {
+    font-size: 10px;
+    color: #9ca3af;
+}
+
+.btn-add-upsell {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--border-blue);
+    background: #ffffff;
+    color: var(--primary-blue);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-add-upsell:hover {
+    background: var(--primary-blue);
+    color: #ffffff;
+}
+
+/* Kolom Kanan: Pesan & Metode Pembayaran */
+.message-section {
+    margin-bottom: 20px;
+}
+
+.message-section label, .payment-methods-section > label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.message-section textarea {
+    width: 100%;
+    border: 1px solid var(--border-blue);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12px;
+    outline: none;
+    resize: none;
+}
+
+.message-section textarea:focus {
+    border-color: var(--primary-blue);
+}
+
+.payment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.payment-label-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border-blue);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-right: 12px;
+    transition: background 0.15s;
+}
+
+.payment-option:hover .payment-label-content {
+    background: #eff6ff;
+}
+
+.pay-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.badge-cod { color: #16a34a; background: #dcfce7; }
+.badge-card { color: #0284c7; background: #e0f2fe; }
+.badge-dana { color: #ffffff; background: #008ce6; }
+.badge-gopay { color: #ffffff; background: #00aed6; }
+.badge-ovo { color: #ffffff; background: #4c3494; }
+.badge-qris { color: #111827; background: #f3f4f6; border: 1px solid #d1d5db; }
+
+.payment-option input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-blue);
+    cursor: pointer;
+}
+
+/* Kartu Detail Pembayaran */
+.summary-card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #9ca3af;
+    margin-bottom: 8px;
+}
+
+.summary-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #f3f4f6;
+    margin-bottom: 18px;
+}
+
+.summary-total-row > span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.total-price-group {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.old-total {
+    font-size: 11px;
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+
+.final-total {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.btn-checkout-submit {
+    width: 100%;
+    background: var(--primary-blue);
+    color: #ffffff;
+    border: none;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-checkout-submit:hover {
+    background: var(--primary-hover);
+}
+
+/* ==================== 3. BANNER KEBIJAKAN BAWAH ==================== */
+.checkout-disclaimer-bar {
+    background-color: #d1d5db;
+    padding: 22px 20px;
+    text-align: center;
+}
+
+.checkout-disclaimer-bar p {
+    font-size: 12px;
+    color: #1f2937;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* ==================== 4. FOOTER ==================== */
+.site-footer {
+    background-color: var(--dark-footer);
+    color: #9ca3af;
+    padding: 60px 0 36px;
+    font-size: 13px;
+}
+
+.footer-newsletter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+}
+
+.newsletter-text h2 {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.newsletter-text p {
+    font-style: italic;
+    font-size: 14px;
+    max-width: 440px;
+}
+
+.newsletter-form {
+    display: flex;
+    background: #ffffff;
+    padding: 5px;
+    border-radius: 999px;
+    width: 100%;
+    max-width: 380px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    outline: none;
+    font-size: 13px;
+}
+
+.newsletter-form button {
+    background: var(--primary-blue);
+    color: #ffffff;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr;
+    gap: 30px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid #2d3139;
+}
+
+.footer-logo .logo-rads {
+    background: linear-gradient(90deg, #e5e7eb 35%, #f3d299 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 22px;
+}
+
+.footer-logo .logo-garage {
+    background: linear-gradient(90deg, #f5b963 0%, #f3f4f6 65%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 22px;
+}
+
+.footer-logo .logo-sub {
+    color: #e5e7eb;
+}
+
+.footer-brand p {
+    margin: 16px 0 20px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.social-icons a {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #2b2f38;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.social-icons a:hover {
+    background: var(--primary-blue);
+}
+
+.footer-col h4 {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.footer-col a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.payment-badges {
+    display: flex;
+    gap: 8px;
+}
+
+.payment-badges span {
+    background: #2b2f38;
+    color: #d1d5db;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+    .upsell-grid {
+        grid-template-columns: 1fr;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

@@ -1,0 +1,286 @@
+/* ==================== RESET & DASAR ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ==================== LATAR GELOMBANG BIRU ==================== */
+.wave-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Dasar biru bagian bawah */
+.wave-base {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 36vh;
+    background-color: #3f5bb5;
+}
+
+/* Dua gundukan bukit melengkung kiri & kanan */
+.wave-hill {
+    position: absolute;
+    bottom: 12vh;
+    width: 56vw;
+    height: 54vh;
+    background-color: #3f5bb5;
+    border-radius: 50% 50% 0 0;
+}
+
+.left-hill {
+    left: -8vw;
+    transform: rotate(-3deg);
+}
+
+.right-hill {
+    right: -8vw;
+    bottom: 14vh;
+    transform: rotate(3deg);
+}
+
+/* ==================== KONTAINER & KARTU LOGIN ==================== */
+.login-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px 65px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(54, 56, 61, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 16px;
+    padding: 46px 44px 44px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+/* ==================== LOGO RAD'S GARAGE ==================== */
+.brand-logo {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-decoration: none;
+    font-style: italic;
+    font-weight: 900;
+    line-height: 0.9;
+    margin-bottom: 34px;
+    user-select: none;
+}
+
+.logo-rads {
+    font-size: 27px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #e5e7eb 35%, #f3d299 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-garage {
+    font-size: 27px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #f5b963 0%, #f3f4f6 65%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-sub {
+    align-self: flex-end;
+    font-size: 8.5px;
+    font-weight: 800;
+    color: #e5e7eb;
+    letter-spacing: 0.6px;
+    margin-top: 2px;
+}
+
+/* ==================== INPUT FORM ==================== */
+.input-group {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background-color: rgba(255, 255, 255, 0.13);
+    color: #ffffff;
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.input-group input:focus {
+    border-color: #60a5fa;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Ikon Mata Password */
+.password-group input {
+    padding-right: 40px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-password:hover {
+    color: #ffffff;
+}
+
+/* ==================== TOMBOL LOG IN ==================== */
+.btn-login {
+    width: 100%;
+    height: 38px;
+    margin-top: 14px;
+    background-color: #1649e5;
+    color: #ffffff;
+    border: 1px solid #0f172a;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-login:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-login:active {
+    transform: scale(0.99);
+}
+
+/* ==================== TOMBOL SOSIAL MEDIA ==================== */
+.social-login-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 26px;
+}
+
+.btn-social {
+    height: 34px;
+    background-color: #dcdcdc;
+    border: none;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111827;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-social:hover {
+    background-color: #ffffff;
+}
+
+.fb-icon {
+    color: #1877f2;
+    font-size: 15px;
+}
+
+/* ==================== SIGN UP PROMPT ==================== */
+.signup-prompt {
+    margin-top: 24px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.signup-prompt a {
+    color: #60a5fa;
+    text-decoration: none;
+    margin-left: 2px;
+}
+
+.signup-prompt a:hover {
+    text-decoration: underline;
+}
+
+/* ==================== TOMBOL MODE ADMIN ==================== */
+.btn-admin-mode {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 240px;
+    height: 34px;
+    background-color: #181a24;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.2s;
+}
+
+.btn-admin-mode:hover {
+    background-color: #0f1118;
+}
+
+/* ==================== RESPONSIVE MOBILE ==================== */
+@media (max-width: 500px) {
+    .login-card {
+        padding: 36px 24px;
+    }
+    .wave-hill {
+        width: 75vw;
+        height: 45vh;
+    }
+}

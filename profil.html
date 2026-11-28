@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akun Saya - Rad's Garage Autoshop</title>
+    <!-- Font Inter & Icon FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Menghubungkan ke CSS -->
+    <link rel="stylesheet" href="profil.css">
+</head>
+<body>
+
+    <!-- ==================== 1. NAVBAR / HEADER ==================== -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <!-- Kiri: Logo -->
+            <a href="beranda.html" class="brand-logo">
+                <span class="logo-rads">RAD'S</span>
+                <span class="logo-garage">GARAGE</span>
+                <span class="logo-sub">AUTOSHOP</span>
+            </a>
+
+            <!-- Tengah: Menu Beranda & Produk (Diam di tempat) -->
+            <nav class="nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="produk.html">Produk</a>
+            </nav>
+
+            <!-- Kanan: Search & Ikon -->
+            <div class="nav-actions">
+    <!-- 1. Search -->
+    <form class="search-box" id="navSearchBox" onsubmit="submitNavSearch(event)">
+        <button type="button" class="search-trigger" onclick="toggleSearch()" title="Cari Produk">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <input type="text" id="navSearchInput" placeholder="Ketik produk...">
+    </form>
+
+    <!-- 2. Keranjang -->
+    <a href="keranjang.html" class="icon-btn" title="Keranjang">
+        <i class="fa-solid fa-bag-shopping"></i>
+    </a>
+
+    <!-- 3. Notifikasi (Cukup SATU di sini, lengkap dengan popup hover-nya) -->
+    <div class="notif-hover-wrapper">
+        <a href="notifikasi.html" class="icon-btn" title="Notifikasi" style="position: relative;">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notif-badge">4</span>
+        </a>
+
+        <!-- Kotak Popup Hover -->
+        <div class="notif-dropdown">
+            <div class="notif-dropdown-header">
+                <span>Notifikasi Terbaru</span>
+                <a href="notifikasi.html">Lihat Semua</a>
+            </div>
+
+            <div class="notif-dropdown-body" id="miniNotifList">
+                <a href="notifikasi.html" class="mini-notif-item">
+                    <img src="https://placehold.co/60x60/111827/f5b963?text=RAD'S" alt="Logo">
+                    <div class="mini-notif-text">
+                        <strong>Pesanan Sedang Dikirim</strong>
+                        <p>Paketmu diserahkan ke kurir (Resi: JP882910442).</p>
+                    </div>
+                </a>
+                <a href="notifikasi.html" class="mini-notif-item">
+                    <img src="https://placehold.co/60x60/111827/f5b963?text=RAD'S" alt="Logo">
+                    <div class="mini-notif-text">
+                        <strong>Transaksi Berhasil</strong>
+                        <p>Mohon cek kembali detail pesanan anda..</p>
+                    </div>
+                </a>
+                <a href="notifikasi.html" class="mini-notif-item">
+                    <img src="https://placehold.co/60x60/111827/f5b963?text=RAD'S" alt="Logo">
+                    <div class="mini-notif-text">
+                        <strong>Pesanan Telah Tiba</strong>
+                        <p>Yuk, berikan ulasan dan rating untuk produk ini!</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Akun / User -->
+    <a href="profil.html" class="icon-btn active-icon" title="Akun">
+        <i class="fa-solid fa-user"></i>
+    </a>
+</div>
+    </header>
+
+    <!-- ==================== 2. KONTEN UTAMA PROFIL ==================== -->
+    <main class="container profile-main-container">
+        <div class="profile-layout">
+            
+            <!-- Sidebar Kiri (Menu Akun) -->
+            <aside class="profile-sidebar">
+                <div class="sidebar-top-title">
+                    <i class="fa-solid fa-user-circle"></i> Profile Picture
+                </div>
+                <div class="sidebar-menu">
+                    <a href="profil.html" class="menu-item active"><i class="fa-solid fa-user"></i> Profil</a>
+                    <a href="sosmed.html" class="menu-item"><i class="fa-solid fa-share-nodes"></i> Media Sosial</a>
+                    <a href="setting.html" class="menu-item"><i class="fa-solid fa-gear"></i> Setting</a>
+                    <a href="riwayat.html" class="menu-item"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Pembelian</a>
+                    <a href="alamat.html" class="menu-item"><i class="fa-solid fa-location-dot"></i> Alamat</a>
+                    <a href="bank.html" class="menu-item"><i class="fa-solid fa-wallet"></i> Bank & Kartu</a>
+                </div>
+                <div class="sidebar-logout-box">
+                    <button type="button" class="btn-logout" onclick="logoutAkun()">Log out</button>
+                </div>
+            </aside>
+
+            <!-- Bagian Kanan (Form Akun Saya) -->
+            <section class="profile-content-card">
+                <h1>Akun Saya</h1>
+
+                <!-- Bagian Upload Foto Profil -->
+                <div class="profile-avatar-section">
+                    <div class="avatar-circle">
+                        <i class="fa-solid fa-user" id="profileAvatarIcon"></i>
+                    </div>
+                    <div class="avatar-action-info">
+                        <h2>Profile Picture</h2>
+                        <div class="avatar-btn-group">
+                            <label class="btn-upload-photo">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Tambah Foto
+                                <input type="file" id="photoInput" accept="image/png, image/jpeg, image/gif" onchange="previewPhoto(event)" hidden>
+                            </label>
+                            <button type="button" class="btn-delete-photo" onclick="hapusFoto()">Hapus</button>
+                        </div>
+                        <p class="avatar-note">We support PNGs, JPEGs and GIFs under 10MB</p>
+                    </div>
+                </div>
+
+                <!-- Form Input Data -->
+                <form class="profile-form" onsubmit="simpanProfil(event)">
+                    <div class="form-row-grid">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="firstName" placeholder="Masukkan Nama..">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="lastName" placeholder="Masukkan Nama..">
+                        </div>
+                    </div>
+
+                    <div class="form-group email-group-row">
+                        <label>Email</label>
+                        <div class="email-input-action">
+                            <input type="email" id="emailInput" placeholder="Masukkan Email..">
+                            <button type="button" class="btn-edit-email" onclick="editEmail()">Edit Email</button>
+                        </div>
+                        <span class="form-hint">Used to log in to your account</span>
+                    </div>
+
+                    <div class="form-group password-group-row">
+                        <label>Password</label>
+                        <div class="password-action-box">
+                            <span class="password-desc">Log in with your password instead of using temporary login codes</span>
+                            <button type="button" class="btn-ganti-password" onclick="gantiPassword()">Ganti Password</button>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Bawah -->
+                    <div class="form-actions-footer">
+                        <button type="button" class="btn-cancel" onclick="batalEdit()">Batalkan</button>
+                        <button type="submit" class="btn-save">Simpan</button>
+                    </div>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ==================== 3. FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-newsletter">
+                <div class="newsletter-text">
+                    <h2>READY FOR THE NEXT RIDE</h2>
+                    <p>Langganan newsletter untuk info sparepart, produk baru, dan tips perawatan motor</p>
+                </div>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" id="newsletterEmail" placeholder="Masukkan email kamu.." required>
+                    <button type="submit">Join sekarang</button>
+                </form>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="beranda.html" class="brand-logo footer-logo">
+                        <span class="logo-rads">RAD'S</span>
+                        <span class="logo-garage">GARAGE</span>
+                        <span class="logo-sub">AUTOSHOP</span>
+                    </a>
+                    <p>Pusat belanja sparepart, aksesoris, dan kebutuhan perawatan motor terpercaya dengan spesifikasi transparan dan pengiriman aman ke seluruh Indonesia.</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://tiktok.com" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>PRODUCT</h4>
+                    <ul>
+                        <li><a href="produk.html?kategori=engine">Engine Parts</a></li>
+                        <li><a href="produk.html?kategori=oli">Oli & Cairan</a></li>
+                        <li><a href="produk.html?kategori=pengereman">Kaki-Kaki & Pengereman</a></li>
+                        <li><a href="produk.html?kategori=aksesoris">Aksesoris Modifikasi</a></li>
+                        <li><a href="produk.html?kategori=detailing">Perawatan & Detailing</a></li>
+                        <li><a href="produk.html?kategori=terlaris">Produk Terlaris</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>INFORMATION</h4>
+                    <ul>
+                        <li><a href="tentang.html">Tentang Rad's Garage</a></li>
+                        <li><a href="panduan.html">Panduan Kompatibilitas</a></li>
+                        <li><a href="cara-pesan.html">Cara Pemesanan</a></li>
+                        <li><a href="syarat.html">Syarat & Ketentuan</a></li>
+                        <li><a href="privasi.html">Kebijakan Privasi</a></li>
+                        <li><a href="retur.html">Kebijakan Non-Returnable</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>SERVICES</h4>
+                    <ul>
+                        <li><a href="konsultasi.html">Konsultasi Sparepart Cek</a></li>
+                        <li><a href="lacak-pesanan.html">Status Pesanan Standar</a></li>
+                        <li><a href="pengemasan.html">Pengemasan Aman</a></li>
+                        <li><a href="garansi.html">Garansi Kualitas Produk</a></li>
+                        <li><a href="bantuan.html">Bantuan & Pusat Resolusi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>CONTACTS</h4>
+                    <ul>
+                        <li><a href="https://wa.me/6281234567890" target="_blank">WhatsApp Admin</a></li>
+                        <li><a href="mailto:support@radsgarage.id">Email Support (support@radsgarage.id)</a></li>
+                        <li><span>Jam Operasional (Senin–Sabtu, 08.00–17.00 WIB)</span></li>
+                        <li><span>Lokasi (Malang, Jawa Timur)</span></li>
+                        <li><a href="kontak.html">Formulir Hubungi Kami</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Rad's Garage Autoshop. All rights reserved.</p>
+                <div class="payment-badges">
+                    <span>Dana</span>
+                    <span>Shopeepay</span>
+                    <span>Gopay</span>
+                    <span>Visa</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Menghubungkan ke JavaScript -->
+    <script src="profil.js"></script>
+</body>
+</html>

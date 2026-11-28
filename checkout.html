@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Rad's Garage Autoshop</title>
+    <!-- Font Inter & Icon FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Menghubungkan ke CSS -->
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+    <!-- ==================== 1. NAVBAR ==================== -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="beranda.html" class="brand-logo">
+                <span class="logo-rads">RAD'S</span>
+                <span class="logo-garage">GARAGE</span>
+                <span class="logo-sub">AUTOSHOP</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="produk.html" class="active">Produk</a>
+            </nav>
+
+            <div class="nav-actions">
+                <form class="search-box" id="navSearchBox" onsubmit="submitNavSearch(event)">
+                    <button type="button" class="search-trigger" onclick="toggleSearch()" title="Cari Produk">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <input type="text" id="navSearchInput" placeholder="Ketik produk...">
+                </form>
+
+                <a href="keranjang.html" class="icon-btn" title="Keranjang"><i class="fa-solid fa-bag-shopping"></i></a>
+                
+                <!-- Notifikasi dengan Popup Hover -->
+                <div class="notif-hover-wrapper">
+        <a href="notifikasi.html" class="icon-btn" title="Notifikasi" style="position: relative;">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notif-badge">4</span>
+        </a>
+
+        <!-- Kotak Popup Hover -->
+        <div class="notif-dropdown">
+            <div class="notif-dropdown-header">
+                <span>Notifikasi Terbaru</span>
+                <a href="notifikasi.html">Lihat Semua</a>
+            </div>
+
+            <div class="notif-dropdown-body" id="miniNotifList">
+                <a href="notifikasi.html" class="mini-notif-item">
+                    <img src="https://placehold.co/60x60/111827/f5b963?text=RAD'S" alt="Logo">
+                    <div class="mini-notif-text">
+                        <strong>Pesanan Sedang Dikirim</strong>
+                        <p>Paketmu diserahkan ke kurir (Resi: JP882910442).</p>
+                    </div>
+                </a>
+                <a href="notifikasi.html" class="mini-notif-item">
+                    <img src="https://placehold.co/60x60/111827/f5b963?text=RAD'S" alt="Logo">
+                    <div class="mini-notif-text">
+                        <strong>Transaksi Berhasil</strong>
+                        <p>Mohon cek kembali detail pesanan anda..</p>
+                    </div>
+                </a>
+                <a href="notifikasi.html" class="mini-notif-item">
+                    <img src="https://placehold.co/60x60/111827/f5b963?text=RAD'S" alt="Logo">
+                    <div class="mini-notif-text">
+                        <strong>Pesanan Telah Tiba</strong>
+                        <p>Yuk, berikan ulasan dan rating untuk produk ini!</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+                <a href="profil.html" class="icon-btn" title="Akun"><i class="fa-solid fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. KONTEN UTAMA CHECKOUT ==================== -->
+    <main class="container checkout-main-container">
+        <div class="checkout-layout">
+            
+            <!-- KOLOM KIRI: Alamat, Produk, Pengiriman & Tambah Produk -->
+            <div class="checkout-left">
+                
+                <!-- Kartu 1: Alamat Pengiriman -->
+                <section class="checkout-card address-card">
+                    <div class="address-header">
+                        <i class="fa-solid fa-location-dot location-icon"></i>
+                        <strong>Cihuy cihuy Anonymous (+62)102030406</strong>
+                    </div>
+                    <p class="address-detail">Jl.dupaktingtingjos, No 67, Kec. Klojen, Kota Malang, Jawa Timur</p>
+                </section>
+
+                <!-- Kartu 2: Detail Produk & Metode Pengiriman -->
+                <section class="checkout-card product-shipping-card">
+                    <div id="checkoutProductList">
+                        <!-- Item Produk Utama -->
+                        <div class="checkout-product-item" data-price="4826">
+                            <img src="https://placehold.co/90x90/f8fafc/1e293b?text=Paket+Cuci" alt="Produk">
+                            <div class="item-info">
+                                <h3>PAKET HEMAT CUCI KENDARAAN MOTOR/MOBIL POLES BODY KASAR/ SEMIR BAN + MICROFIBER + SPON + KUAS</h3>
+                                <span class="item-variant">Varian Standar</span>
+                                <div class="item-price">Rp.4.826</div>
+                            </div>
+                            <div class="qty-stepper">
+                                <button type="button" onclick="ubahJumlah(this, -1)">-</button>
+                                <input type="text" class="qty-val" value="2" readonly>
+                                <button type="button" onclick="ubahJumlah(this, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Metode Pengiriman -->
+                    <div class="shipping-box">
+                        <div class="shipping-title">Metode Pengiriman</div>
+                        <p class="shipping-promo">Dapat voucher hingga Rp.100.000 jika telat.</p>
+                        
+                        <div class="shipping-option">
+                            <strong>Express</strong>
+                            <span class="shipping-cost">Rp.10.000</span>
+                            <span class="shipping-eta">Estimasi tiba 18-19 November</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Kartu 3: Tambahkan Produk Lain -->
+                <section class="checkout-card upsell-card">
+                    <div class="upsell-header">
+                        <h3>Tambahkan Produk Lain</h3>
+                        <a href="produk.html">Lihat Semua</a>
+                    </div>
+
+                    <div class="upsell-grid">
+                        <!-- Rekomendasi 1 -->
+                        <div class="upsell-item">
+                            <img src="https://placehold.co/80x80/f8fafc/1e293b?text=Pemadam" alt="Alat Pemadam">
+                            <div class="upsell-info">
+                                <h4>Alat Pemadam 500ML (Exp 2030/2031) Api Ringan..</h4>
+                                <div class="upsell-price">Rp.40.500</div>
+                                <span class="upsell-sold">44 terjual</span>
+                            </div>
+                            <button type="button" class="btn-add-upsell" onclick="tambahProdukLain('Alat Pemadam 500ML (Exp 2030/2031) Api Ringan..', 40500, 'https://placehold.co/90x90/f8fafc/1e293b?text=Pemadam')" title="Tambahkan ke pesanan">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+
+                        <!-- Rekomendasi 2 -->
+                        <div class="upsell-item">
+                            <img src="https://placehold.co/80x80/f8fafc/1e293b?text=Spon" alt="Busa Spon">
+                            <div class="upsell-info">
+                                <h4>Busa Spon Sponge Cuci Motor/Mobil/Piring Foam..</h4>
+                                <div class="upsell-price">Rp.5.299</div>
+                                <span class="upsell-sold">13 terjual</span>
+                            </div>
+                            <button type="button" class="btn-add-upsell" onclick="tambahProdukLain('Busa Spon Sponge Cuci Motor/Mobil/Piring Foam..', 5299, 'https://placehold.co/90x90/f8fafc/1e293b?text=Spon')" title="Tambahkan ke pesanan">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- KOLOM KANAN: Catatan, Metode Pembayaran & Ringkasan Total -->
+            <aside class="checkout-right">
+                
+                <!-- Kartu 4: Pesan & Metode Pembayaran -->
+                <section class="checkout-card payment-card">
+                    <div class="message-section">
+                        <label for="buyerNote">Berikan Pesan</label>
+                        <textarea id="buyerNote" rows="4" placeholder="Tulis catatanmu.."></textarea>
+                    </div>
+
+                    <div class="payment-methods-section">
+                        <label>Metode Pembayaran</label>
+                        <div class="payment-list">
+                            <label class="payment-option">
+                                <div class="payment-label-content">
+                                    <span class="pay-badge badge-cod"><i class="fa-solid fa-truck-fast"></i> COD</span>
+                                    <span>Cash On Delivery (COD)</span>
+                                </div>
+                                <input type="radio" name="paymentMethod" value="COD" checked>
+                            </label>
+
+                            <label class="payment-option">
+                                <div class="payment-label-content">
+                                    <span class="pay-badge badge-card"><i class="fa-regular fa-credit-card"></i></span>
+                                    <span>Credit / Debit Card</span>
+                                </div>
+                                <input type="radio" name="paymentMethod" value="Card">
+                            </label>
+
+                            <label class="payment-option">
+                                <div class="payment-label-content">
+                                    <span class="pay-badge badge-dana">DANA</span>
+                                    <span>Dana +62(012*******)</span>
+                                </div>
+                                <input type="radio" name="paymentMethod" value="Dana">
+                            </label>
+
+                            <label class="payment-option">
+                                <div class="payment-label-content">
+                                    <span class="pay-badge badge-gopay">gopay</span>
+                                    <span>Gopay +62(012*******)</span>
+                                </div>
+                                <input type="radio" name="paymentMethod" value="Gopay">
+                            </label>
+
+                            <label class="payment-option">
+                                <div class="payment-label-content">
+                                    <span class="pay-badge badge-ovo">OVO</span>
+                                    <span>OVO +62(012*******)</span>
+                                </div>
+                                <input type="radio" name="paymentMethod" value="OVO">
+                            </label>
+
+                            <label class="payment-option">
+                                <div class="payment-label-content">
+                                    <span class="pay-badge badge-qris">QRIS</span>
+                                    <span>QRIS</span>
+                                </div>
+                                <input type="radio" name="paymentMethod" value="QRIS">
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Kartu 5: Detail Pembayaran & Tombol Beli -->
+                <section class="checkout-card summary-card">
+                    <h3>Detail Pembayaran</h3>
+                    
+                    <div class="summary-row">
+                        <span>Total harga</span>
+                        <span id="summarySubtotal">Rp.9.652</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Diskon</span>
+                        <span id="summaryDiscount">-Rp.2.348</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Ongkir</span>
+                        <span id="summaryShipping">Rp.10.000</span>
+                    </div>
+
+                    <div class="summary-total-row">
+                        <span>Total</span>
+                        <div class="total-price-group">
+                            <span class="old-total" id="summaryOldTotal">Rp.19.652</span>
+                            <strong class="final-total" id="summaryFinalTotal">Rp.17.304</strong>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-checkout-submit" onclick="prosesCheckout()">Beli Sekarang</button>
+                </section>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- ==================== 3. BANNER KEBIJAKAN BAWAH ==================== -->
+    <div class="checkout-disclaimer-bar">
+        <div class="container">
+            <p>Dengan melanjutkan ke proses pembayaran dan menyelesaikan pesanan ini, Anda menyatakan telah membaca, memahami, serta menyetujui seluruh Syarat, Ketentuan, dan Kebijakan Toko yang berlaku.</p>
+        </div>
+    </div>
+
+    <!-- ==================== 4. FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-newsletter">
+                <div class="newsletter-text">
+                    <h2>READY FOR THE NEXT RIDE</h2>
+                    <p>Langganan newsletter untuk info sparepart, produk baru, dan tips perawatan motor</p>
+                </div>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" id="newsletterEmail" placeholder="Masukkan email kamu.." required>
+                    <button type="submit">Join sekarang</button>
+                </form>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="beranda.html" class="brand-logo footer-logo">
+                        <span class="logo-rads">RAD'S</span>
+                        <span class="logo-garage">GARAGE</span>
+                        <span class="logo-sub">AUTOSHOP</span>
+                    </a>
+                    <p>Pusat belanja sparepart, aksesoris, dan kebutuhan perawatan motor terpercaya dengan spesifikasi transparan dan pengiriman aman ke seluruh Indonesia.</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://tiktok.com" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>PRODUCT</h4>
+                    <ul>
+                        <li><a href="produk.html?kategori=engine">Engine Parts</a></li>
+                        <li><a href="produk.html?kategori=oli">Oli & Cairan</a></li>
+                        <li><a href="produk.html?kategori=pengereman">Kaki-Kaki & Pengereman</a></li>
+                        <li><a href="produk.html?kategori=aksesoris">Aksesoris Modifikasi</a></li>
+                        <li><a href="produk.html?kategori=detailing">Perawatan & Detailing</a></li>
+                        <li><a href="produk.html?kategori=terlaris">Produk Terlaris</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>INFORMATION</h4>
+                    <ul>
+                        <li><a href="tentang.html">Tentang Rad's Garage</a></li>
+                        <li><a href="panduan.html">Panduan Kompatibilitas</a></li>
+                        <li><a href="cara-pesan.html">Cara Pemesanan</a></li>
+                        <li><a href="syarat.html">Syarat & Ketentuan</a></li>
+                        <li><a href="privasi.html">Kebijakan Privasi</a></li>
+                        <li><a href="retur.html">Kebijakan Non-Returnable</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>SERVICES</h4>
+                    <ul>
+                        <li><a href="konsultasi.html">Konsultasi Sparepart Cek</a></li>
+                        <li><a href="lacak-pesanan.html">Status Pesanan Standar</a></li>
+                        <li><a href="pengemasan.html">Pengemasan Aman</a></li>
+                        <li><a href="garansi.html">Garansi Kualitas Produk</a></li>
+                        <li><a href="bantuan.html">Bantuan & Pusat Resolusi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>CONTACTS</h4>
+                    <ul>
+                        <li><a href="https://wa.me/6281234567890" target="_blank">WhatsApp Admin</a></li>
+                        <li><a href="mailto:support@radsgarage.id">Email Support (support@radsgarage.id)</a></li>
+                        <li><span>Jam Operasional (Senin–Sabtu, 08.00–17.00 WIB)</span></li>
+                        <li><span>Lokasi (Malang, Jawa Timur)</span></li>
+                        <li><a href="kontak.html">Formulir Hubungi Kami</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Rad's Garage Autoshop. All rights reserved.</p>
+                <div class="payment-badges">
+                    <span>Dana</span>
+                    <span>Shopeepay</span>
+                    <span>Gopay</span>
+                    <span>Visa</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Menghubungkan ke JavaScript -->
+    <script src="checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Produk - Admin Rad's Garage Autoshop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="admin tambah.css">
+</head>
+<body>
+
+    <!-- ==================== 1. NAVBAR ==================== -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="beranda.html" class="brand-logo">
+                <span class="logo-rads">RAD'S</span>
+                <span class="logo-garage">GARAGE</span>
+                <span class="logo-sub">AUTOSHOP</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="produk.html" class="active">Produk</a>
+            </nav>
+
+            <div class="nav-actions">
+                <form class="search-box" id="navSearchBox" onsubmit="submitNavSearch(event)">
+                    <button type="button" class="search-trigger" onclick="toggleSearch()" title="Cari Produk">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <input type="text" id="navSearchInput" placeholder="Ketik produk...">
+                </form>
+
+                <a href="keranjang.html" class="icon-btn" title="Keranjang"><i class="fa-solid fa-bag-shopping"></i></a>
+                
+                <div class="notif-hover-wrapper">
+                    <a href="notifikasi.html" class="icon-btn" title="Notifikasi" style="position: relative;">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notif-badge">4</span>
+                    </a>
+                    <div class="notif-dropdown">
+                        <div class="notif-dropdown-header">
+                            <span>Notifikasi Terbaru</span>
+                            <a href="notifikasi.html">Lihat Semua</a>
+                        </div>
+                        <div class="notif-dropdown-body">
+                            <a href="notifikasi.html" class="mini-notif-item">
+                                <img src="https://placehold.co/60x60/111827/f5b963?text=RAD'S" alt="Logo">
+                                <div class="mini-notif-text">
+                                    <strong>Pesanan Sedang Dikirim</strong>
+                                    <p>Paketmu diserahkan ke kurir (Resi: JP882910442).</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="profil.html" class="icon-btn" title="Akun"><i class="fa-solid fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. KONTEN UTAMA TAMBAH PRODUK ==================== -->
+    <main class="container admin-main-container">
+        <h1 class="page-main-title">Tambah Produk</h1>
+
+        <form class="admin-form" id="adminProductForm" onsubmit="submitNewProduct(event)">
+            
+            <!-- Baris 1: 3 Slot Upload Foto Kosong -->
+            <div class="form-row">
+                <label class="form-label">Foto Produk</label>
+                <div class="photo-upload-grid">
+                    <!-- Slot 1 -->
+                    <label class="photo-slot empty-slot" title="Pilih Foto 1">
+                        <i class="fa-solid fa-plus"></i>
+                        <input type="file" accept="image/*" style="display: none;" onchange="previewSlotImage(this)">
+                    </label>
+                    <!-- Slot 2 -->
+                    <label class="photo-slot empty-slot" title="Pilih Foto 2">
+                        <i class="fa-solid fa-plus"></i>
+                        <input type="file" accept="image/*" style="display: none;" onchange="previewSlotImage(this)">
+                    </label>
+                    <!-- Slot 3 -->
+                    <label class="photo-slot empty-slot" title="Pilih Foto 3">
+                        <i class="fa-solid fa-plus"></i>
+                        <input type="file" accept="image/*" style="display: none;" onchange="previewSlotImage(this)">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Baris 2: Nama Produk -->
+            <div class="form-row">
+                <label class="form-label" for="productName">Nama Produk</label>
+                <input type="text" id="productName" class="form-input" placeholder="Ketik nama produk.." required>
+            </div>
+
+            <!-- Baris 3: Deskripsi Produk -->
+            <div class="form-row">
+                <label class="form-label" for="productDesc">Deskripsi Produk</label>
+                <textarea id="productDesc" class="form-textarea" rows="5" placeholder="Ketik deskripsi produk.." required></textarea>
+            </div>
+
+            <!-- Baris 4: Harga Produk -->
+            <div class="form-row">
+                <label class="form-label" for="productPrice">Harga Produk</label>
+                <input type="text" id="productPrice" class="form-input" placeholder="Rp. ...." required>
+            </div>
+
+            <!-- Baris 5: Pilihan Varian & Kategori -->
+            <div class="form-row category-variant-row">
+                <label class="form-label">Pilihan Varian</label>
+                <div class="category-variant-inputs">
+                    <input type="text" class="form-input" placeholder="Varian Standar">
+                    <span class="divider-line"></span>
+                    <span class="variant-label-text">Kategori</span>
+                    <div class="select-wrapper">
+                        <select id="productCategory" class="form-select" required>
+                            <option value="" disabled selected>Pilih Kategori</option>
+                            <option value="Suku Cadang Motor">Suku Cadang Motor</option>
+                            <option value="Aksesoris Sepeda Motor">Aksesoris Sepeda Motor</option>
+                            <option value="Perawatan Kendaraan">Perawatan Kendaraan</option>
+                            <option value="Aksesoris Eksterior Motor">Aksesoris Eksterior Motor</option>
+                            <option value="Suku Cadang Mobil">Suku Cadang Mobil</option>
+                            <option value="Oli & Pelumas Kendaraan">Oli & Pelumas Kendaraan</option>
+                            <option value="Alat Pemeliharaan Rumah">Alat Pemeliharaan Rumah</option>
+                            <option value="Perkakas & Perlengkapan Kendaraan">Perkakas & Perlengkapan Kendaraan</option>
+                            <option value="Aksesoris Interior Mobil">Aksesoris Interior Mobil</option>
+                            <option value="Bubble Wrap">Bubble Wrap</option>
+                            <option value="Alat Keamanan">Alat Keamanan</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down select-arrow"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris 6: Tambah Pilihan Produk -->
+            <div class="form-row">
+                <label class="form-label">Tambah Pilihan Produk</label>
+                <button type="button" class="btn-add-option" onclick="tambahPilihanBaru()" title="Tambah Baris Varian">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <!-- Baris 7: Tombol Aksi Bawah -->
+            <div class="admin-action-buttons">
+                <button type="button" class="btn-admin-secondary" onclick="arsipkanProduk()">Arsipkan</button>
+                <button type="button" class="btn-admin-secondary" onclick="batalkanPerubahan()">Batalkan</button>
+                <button type="submit" class="btn-admin-primary">Unggah</button>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- ==================== 3. FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-newsletter">
+                <div class="newsletter-text">
+                    <h2>READY FOR THE NEXT RIDE</h2>
+                    <p>Langganan newsletter untuk info sparepart, produk baru, dan tips perawatan motor</p>
+                </div>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" id="newsletterEmail" placeholder="Masukkan email kamu.." required>
+                    <button type="submit">join sekarang</button>
+                </form>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="beranda.html" class="brand-logo footer-logo">
+                        <span class="logo-rads">RAD'S</span>
+                        <span class="logo-garage">GARAGE</span>
+                        <span class="logo-sub">AUTOSHOP</span>
+                    </a>
+                    <p>Pusat belanja sparepart dan aksesoris, dan kebutuhan perawatan motor terpercaya dengan spesifikasi transparan dan pengiriman aman ke seluruh Indonesia.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>PRODUCT</h4>
+                    <ul>
+                        <li><a href="#">Engine Parts</a></li>
+                        <li><a href="#">Oli & Cairan</a></li>
+                        <li><a href="#">Kaki-Kaki & Pengereman</a></li>
+                        <li><a href="#">Aksesoris Modifikasi</a></li>
+                        <li><a href="#">Perawatan & Detailing</a></li>
+                        <li><a href="#">Produk Terlaris</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>INFORMATION</h4>
+                    <ul>
+                        <li><a href="#">Tentang Rad's Garage</a></li>
+                        <li><a href="#">Panduan Kompatibilitas</a></li>
+                        <li><a href="#">Cara Pemesanan</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Kebijakan Non-Returnable</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>SERVICES</h4>
+                    <ul>
+                        <li><a href="#">Konsultasi Sparepart Cek</a></li>
+                        <li><a href="#">Status Pesanan Standar</a></li>
+                        <li><a href="#">Pengemasan Aman</a></li>
+                        <li><a href="#">Garansi Kualitas Produk</a></li>
+                        <li><a href="#">Bantuan & Pusat Resolusi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>CONTACTS</h4>
+                    <ul>
+                        <li><a href="#">WhatsApp 62+ 812-1439-177</a></li>
+                        <li><span>Email Support (support@radsgarage.id)</span></li>
+                        <li><span>Jam Operasional(Senin-Sabtu, 08.00–17.00 WIB)</span></li>
+                        <li><span>Lokasi (Malang, Jawa Timur)</span></li>
+                        <li><a href="#">Formulir Hubungi Kami</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Rad's Garage Autoshop. All rights reserved.</p>
+                <div class="payment-badges">
+                    <span>Dana</span>
+                    <span>Shopeepay</span>
+                    <span>Gopay</span>
+                    <span>Visa</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="admin tambah.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifikasi - Rad's Garage Autoshop</title>
+    <!-- Font Inter & Icon FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Menghubungkan ke CSS -->
+    <link rel="stylesheet" href="notifikasi.css">
+</head>
+<body>
+
+    <!-- ==================== 1. NAVBAR ==================== -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <!-- Logo Rad's Garage -->
+            <a href="beranda.html" class="brand-logo">
+                <span class="logo-rads">RAD'S</span>
+                <span class="logo-garage">GARAGE</span>
+                <span class="logo-sub">AUTOSHOP</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="beranda.html">Beranda</a>
+                <a href="produk.html">Produk</a>
+            </nav>
+
+            <div class="nav-actions">
+                <form class="search-box" id="navSearchBox" onsubmit="submitNavSearch(event)">
+                    <button type="button" class="search-trigger" onclick="toggleSearch()" title="Cari Produk">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <input type="text" id="navSearchInput" placeholder="Ketik produk...">
+                </form>
+
+                <a href="keranjang.html" class="icon-btn" title="Keranjang"><i class="fa-solid fa-bag-shopping"></i></a>
+                <a href="notifikasi.html" class="icon-btn active-icon" title="Notifikasi"><i class="fa-solid fa-bell"></i></a>
+                <a href="profil.html" class="icon-btn" title="Akun"><i class="fa-solid fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. KONTEN NOTIFIKASI ==================== -->
+    <main class="container notif-container">
+        <div id="notificationList" class="notification-list">
+            
+            <!-- Item 1: Pesanan Dibatalkan -->
+            <div class="notification-item">
+                <div class="notif-avatar">
+                    <img src="https://placehold.co/100x100/111827/f5b963?text=RAD'S" alt="Logo">
+                </div>
+                <div class="notif-card">
+                    <h3>Pesanan Telah Dibatalkan</h3>
+                    <p class="notif-desc">Pesanan anda telah dibatalkan oleh pihak Rad's Garage dikarenakan sudah melewati tenggat.</p>
+                    <div class="notif-product-row">
+                        <img src="mudguard.webp" alt="Produk">
+                        <span>Mudguard 34x24 cm <strong>*READY STOCK*</strong> Universal Karpet Lumpur Mobil Bahan Plastik ABS 4 Warna</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2: Pesanan Sedang Dikirim -->
+            <div class="notification-item">
+                <div class="notif-avatar">
+                    <img src="https://placehold.co/100x100/111827/f5b963?text=RAD'S" alt="Logo">
+                </div>
+                <div class="notif-card">
+                    <h3>Pesanan Sedang Dikirim</h3>
+                    <p class="notif-desc">Paketmu telah diserahkan ke pihak kurir dengan nomor resi <strong>JP882910442</strong>. Estimasi tiba dalam 1–2 hari.</p>
+                    <div class="notif-product-row">
+                        <img src="paket hemat cuci kendaraan motor mobil.webp" alt="Produk">
+                        <div class="product-info-wrap">
+                            <span>PAKET HEMAT CUCI KENDARAAN MOTOR/MOBIL POLES BODY KASAR/ SEMIR BAN + MICROFIBER..</span>
+                            <span class="variant-text">Varian Standar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3: Transaksi Berhasil -->
+            <div class="notification-item">
+                <div class="notif-avatar">
+                    <img src="https://placehold.co/100x100/111827/f5b963?text=RAD'S" alt="Logo">
+                </div>
+                <div class="notif-card">
+                    <h3>Transaksi Berhasil</h3>
+                    <p class="notif-desc">Mohon cek kembali pesanan anda..</p>
+                </div>
+            </div>
+
+            <!-- Item 4: Pesanan Telah Tiba -->
+            <div class="notification-item">
+                <div class="notif-avatar">
+                    <img src="https://placehold.co/100x100/111827/f5b963?text=RAD'S" alt="Logo">
+                </div>
+                <div class="notif-card">
+                    <h3>Pesanan telah tiba</h3>
+                    <p class="notif-desc">Paketmu telah diterima oleh yang bersangkutan. Yuk, berikan ulasan dan rating untuk produk dari Rad's Garage!</p>
+                    <div class="notif-product-row">
+                        <img src="gantungan plastik.webp" alt="Produk">
+                        <span>Gantungan Barang Motor Universal Model Kupu Kupu - Universal, Tahan Lama, Mudah Dipasang..</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tombol Hapus Notifikasi di Bawah -->
+        <div class="notif-action-wrapper">
+            <button type="button" class="btn-clear-notif" onclick="hapusSemuaNotifikasi()">Hapus Notifikasi</button>
+        </div>
+    </main>
+
+        <!-- ==================== 4. FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-newsletter">
+                <div class="newsletter-text">
+                    <h2>READY FOR THE NEXT RIDE</h2>
+                    <p>Langganan newsletter untuk info sparepart, produk baru, dan tips perawatan motor</p>
+                </div>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" id="newsletterEmail" placeholder="Masukkan email kamu.." required>
+                    <button type="submit">Join sekarang</button>
+                </form>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="beranda.html" class="brand-logo footer-logo">
+                        <span class="logo-rads">RAD'S</span>
+                        <span class="logo-garage">GARAGE</span>
+                        <span class="logo-sub">AUTOSHOP</span>
+                    </a>
+                    <p>Pusat belanja sparepart, aksesoris, dan kebutuhan perawatan motor terpercaya dengan spesifikasi transparan dan pengiriman aman ke seluruh Indonesia.</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://tiktok.com" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>PRODUCT</h4>
+                    <ul>
+                        <li><a href="produk.html?kategori=engine">Engine Parts</a></li>
+                        <li><a href="produk.html?kategori=oli">Oli & Cairan</a></li>
+                        <li><a href="produk.html?kategori=pengereman">Kaki-Kaki & Pengereman</a></li>
+                        <li><a href="produk.html?kategori=aksesoris">Aksesoris Modifikasi</a></li>
+                        <li><a href="produk.html?kategori=detailing">Perawatan & Detailing</a></li>
+                        <li><a href="produk.html?kategori=terlaris">Produk Terlaris</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>INFORMATION</h4>
+                    <ul>
+                        <li><a href="tentang.html">Tentang Rad's Garage</a></li>
+                        <li><a href="panduan.html">Panduan Kompatibilitas</a></li>
+                        <li><a href="cara-pesan.html">Cara Pemesanan</a></li>
+                        <li><a href="syarat.html">Syarat & Ketentuan</a></li>
+                        <li><a href="privasi.html">Kebijakan Privasi</a></li>
+                        <li><a href="retur.html">Kebijakan Non-Returnable</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>SERVICES</h4>
+                    <ul>
+                        <li><a href="konsultasi.html">Konsultasi Sparepart Cek</a></li>
+                        <li><a href="lacak-pesanan.html">Status Pesanan Standar</a></li>
+                        <li><a href="pengemasan.html">Pengemasan Aman</a></li>
+                        <li><a href="garansi.html">Garansi Kualitas Produk</a></li>
+                        <li><a href="bantuan.html">Bantuan & Pusat Resolusi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>CONTACTS</h4>
+                    <ul>
+                        <li><a href="https://wa.me/6281234567890" target="_blank">WhatsApp Admin</a></li>
+                        <li><a href="mailto:support@radsgarage.id">Email Support (support@radsgarage.id)</a></li>
+                        <li><span>Jam Operasional (Senin–Sabtu, 08.00–17.00 WIB)</span></li>
+                        <li><span>Lokasi (Malang, Jawa Timur)</span></li>
+                        <li><a href="kontak.html">Formulir Hubungi Kami</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Rad's Garage Autoshop. All rights reserved.</p>
+                <div class="payment-badges">
+                    <span>Dana</span>
+                    <span>Shopeepay</span>
+                    <span>Gopay</span>
+                    <span>Visa</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Menghubungkan ke JavaScript -->
+    <script src="notifikasi.js"></script>
+</body>
+</html>

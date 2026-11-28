@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Rad's Garage Autoshop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="guest beranda.css">
+</head>
+<body>
+    <div class="top-strip"></div>
+
+    <!-- ==================== 1. NAVBAR / HEADER ==================== -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <!-- Kiri: Logo -->
+            <a href="guest beranda.html" class="brand-logo">
+                <span class="logo-rads">RAD'S</span>
+                <span class="logo-garage">GARAGE</span>
+                <span class="logo-sub">AUTOSHOP</span>
+            </a>
+
+            <!-- Tengah: Menu Beranda & Produk (Diam di tempat) -->
+            <nav class="nav-links">
+                <a href="guest beranda.html" class="active">Beranda</a>
+                <a href="guest produk.html">Produk</a>
+            </nav>
+
+            <!-- Kanan: Search & Ikon -->
+            <div class="nav-actions">
+    <!-- 1. Search -->
+    <form class="search-box" id="navSearchBox" onsubmit="submitNavSearch(event)">
+        <button type="button" class="search-trigger" onclick="toggleSearch()" title="Cari Produk">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <input type="text" id="navSearchInput" placeholder="Ketik produk...">
+    </form>
+
+    <!-- 2. Keranjang -->
+    <a href="login.html" class="icon-btn" title="Keranjang">
+        <i class="fa-solid fa-bag-shopping"></i>
+    </a>
+
+    <!-- 3. Notifikasi (Cukup SATU di sini, lengkap dengan popup hover-nya) -->
+    <div class="notif-hover-wrapper">
+        <a href="login.html" class="icon-btn" title="Notifikasi" style="position: relative;">
+            <i class="fa-solid fa-bell"></i>
+        </a>
+    </div>
+
+    <!-- 4. Akun / User -->
+    <a href="login.html" class="icon-btn" title="Akun">
+        <i class="fa-solid fa-user"></i>
+    </a>
+    <!-- 5. Tombol Masuk / Get Started -->
+    <a href="login.html" class="btn-primary-nav">Masuk</a>
+
+    </div>
+    </header>
+
+    <!-- ==================== 2. HERO BANNER ==================== -->
+    <section class="hero" id="hero">
+        <!-- Ganti gambar banner di beranda.css (variabel --hero-image) -->
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1>Suku Cadang Presisi,<br>Performa Motor Maksimal</h1>
+                <p>Temukan beragam suku cadang original dan aftermarket berkualitas tinggi yang siap memastikan setiap perjalanan jauh Anda tetap nyaman, aman, responsif, serta selalu bertenaga optimal di segala medan jalan.</p>
+                <div class="hero-buttons">
+                    <a href="guest produk.html" class="btn-primary">Buka Etalase</a>
+                    <a href="https://wa.me/6289621419105" target="_blank" class="btn-outline">Chat Admin</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-icon"><i class="fa-solid fa-box-archive"></i></span><div><b>PRODUCT</b><small>100+</small></div></div>
+                    <div class="stat"><span class="stat-icon"><i class="fa-solid fa-circle-check"></i></span><div><b>ORIGINAL</b><small>100% Asli</small></div></div>
+                    <div class="stat"><span class="stat-icon"><i class="fa-solid fa-star"></i></span><div><b>RATING</b><small>4,9(1,4RB)</small></div></div>
+                    <div class="stat"><span class="stat-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span><div><b>WORKSHOPS</b><small>SERTIFIED</small></div></div>
+                </div>
+            </div>
+
+            <!-- Kartu Special Offer -->
+            <div class="offer-card">
+                <span class="offer-badge">Special Offer</span>
+                <div class="offer-image">
+                    <img id="offerImg" src="paket hemat cuci kendaraan motor mobil.webp" alt="Special Offer">
+                </div>
+                <button class="offer-arrow prev" onclick="offerNav(-1)" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="offer-arrow next" onclick="offerNav(1)" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+                <h3 id="offerTitle">Paket Hemat Cuci Ken..</h3>
+                <p id="offerDesc">Perawatan Kendaraan</p>
+            </div>
+        </div>
+
+        <!-- Search Part -->
+        <form class="part-search" onsubmit="cariPart(event)">
+            <div class="ps-field">
+                <i class="fa-solid fa-folder"></i>
+                <div class="ps-text"><label for="fKategori">Kategori</label>
+                    <select id="fKategori">
+                        <option value="">Semua Kategori</option>
+                        <option value="mesin">Mesin &amp; Performa</option>
+                        <option value="pengereman">Pengereman</option>
+                        <option value="kelistrikan">Kelistrikan</option>
+                        <option value="oli">Oli &amp; Cairan</option>
+                        <option value="kaki-kaki">Kaki-Kaki</option>
+                        <option value="aksesoris">Aksesoris</option>
+                    </select></div>
+            </div>
+            <div class="ps-field">
+                <i class="fa-solid fa-gear"></i>
+                <div class="ps-text"><label for="fMerk">Merk Part</label>
+                    <select id="fMerk">
+                        <option value="">Semua Merk</option>
+                        <option value="honda">Honda</option>
+                        <option value="yamaha">Yamaha</option>
+                        <option value="suzuki">Suzuki</option>
+                        <option value="kawasaki">Kawasaki</option>
+                    </select></div>
+            </div>
+            <div class="ps-field">
+                <i class="fa-solid fa-tag"></i>
+                <div class="ps-text"><label for="fHarga">Rentang Harga</label>
+                    <select id="fHarga">
+                        <option value="">Semua Harga</option>
+                        <option value="0-50000">&lt; Rp50.000</option>
+                        <option value="50000-200000">Rp50.000 - Rp200.000</option>
+                        <option value="200000-">&gt; Rp200.000</option>
+                    </select></div>
+            </div>
+            <div class="ps-field">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div class="ps-text"><label for="fStok">Kondisi/Stok</label>
+                    <select id="fStok">
+                        <option value="">Semua Stok</option>
+                        <option value="tersedia">Tersedia</option>
+                        <option value="terbatas">Stok Terbatas</option>
+                    </select></div>
+            </div>
+            <button type="submit" class="btn-cari">Cari Part
+            </button>
+        </form>
+    </section>
+
+    <main class="page-wrap">
+        <!-- ==================== 3. KATEGORI ==================== -->
+        <section class="section category-section">
+            <span class="eyebrow">KATEGORI PILIHAN</span>
+            <h2 class="section-title">Temukan Suku Cadang Sesuai<br>Kebutuhan Motormu</h2>
+            <span class="title-bar"></span>
+
+            <div class="category-grid">
+                <a href="produk.html?kategori=mesin" class="cat-card">
+                    <img src="rem sepeda.webp" alt="Mesin & Performa">
+                    <div class="cat-body"><h3>MESIN &amp;<br>PERFORMA</h3><p>Piston, klep, noken as, dan komponen..</p><span>Lihat Produk <i class="fa-solid fa-chevron-right"></i></span></div>
+                </a>
+                <a href="produk.html?kategori=pengereman" class="cat-card">
+                    <img src="bantalan kaki.webp" alt="Pengereman">
+                    <div class="cat-body"><h3>PENGEREMAN</h3><p>Kampas rem, piringan cakram..</p><span>Lihat Produk <i class="fa-solid fa-chevron-right"></i></span></div>
+                </a>
+                <a href="produk.html?kategori=kelistrikan" class="cat-card">
+                    <img src="lampu cilik.webp" alt="Kelistrikan">
+                    <div class="cat-body"><h3>KELISTRIKAN</h3><p>Busi, aki kering, kiprok, dan sistem..</p><span>Lihat Produk <i class="fa-solid fa-chevron-right"></i></span></div>
+                </a>
+                <a href="produk.html?kategori=oli" class="cat-card">
+                    <img src="brake cleaner.webp" alt="Oli & Cairan">
+                    <div class="cat-body"><h3>OLI &amp;<br>CAIRAN</h3><p>Oli mesin, oli gardan, hingga cairan...</p><span>Lihat Produk <i class="fa-solid fa-chevron-right"></i></span></div>
+                </a>
+                <a href="produk.html?kategori=kaki-kaki" class="cat-card">
+                    <img src="door stepper.webp" alt="Kaki-Kaki">
+                    <div class="cat-body"><h3>KAKI-KAKI</h3><p>Shockbreaker, ban, rantai, dan gear set..</p><span>Lihat Produk <i class="fa-solid fa-chevron-right"></i></span></div>
+                </a>
+                <a href="produk.html?kategori=aksesoris" class="cat-card">
+                    <img src="holder hp.webp" alt="Aksesoris">
+                    <div class="cat-body"><h3>AKSESORIS</h3><p>Spion, lampu LED, handle rem, dan..</p><span>Lihat Produk <i class="fa-solid fa-chevron-right"></i></span></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== 4. KENAPA RAD'S GARAGE ==================== -->
+        <section class="why-section">
+            <div class="why-left">
+                <span class="why-eyebrow">KENAPA RAD'S GARAGE</span>
+                <h2>Solusi Lengkap Perawatan dan Upgrade Motormu</h2>
+                <p>Nggak perlu buang waktu keliling bengkel buat nyari <i>part</i> yang pas. Cek ketersediaan, pilih spesifikasi, dan belanja dengan tenang kapan saja.</p>
+                <a href="produk.html" class="btn-primary btn-sm">Lihat Rekomendasi</a>
+            </div>
+            <div class="why-right">
+                <div class="why-card">
+                    <span class="why-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                    <h4>Suku Cadang Terkurasi</h4>
+                    <p>Pilihan <i>part</i> original dan <i>aftermarket</i> berkualitas untuk berbagai kebutuhan.</p>
+                </div>
+                <div class="why-card">
+                    <span class="why-icon"><i class="fa-solid fa-file-circle-check"></i></span>
+                    <h4>Info Spesifikasi Jelas</h4>
+                    <p>Detail kecocokan dan fungsi barang ditulis transparan sebelum <i>checkout</i>.</p>
+                </div>
+                <div class="why-card">
+                    <span class="why-icon"><i class="fa-solid fa-eye"></i></span>
+                    <h4>Stok Transparan</h4>
+                    <p>Status ketersediaan barang terpantau jelas tanpa bikin buang waktu.</p>
+                </div>
+                <div class="why-card">
+                    <span class="why-icon"><i class="fa-solid fa-truck-fast"></i></span>
+                    <h4>Proses Cepat &amp; Praktis</h4>
+                    <p>Alur pemesanan ringkas dari pilih barang sampai siap dikirim.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. ULASAN ==================== -->
+        <section class="section review-section">
+            <span class="eyebrow">ULASAN PENGGUNA</span>
+            <h2 class="section-title">Kata Mereka Tentang<br>Rad's Garage</h2>
+            <span class="title-bar"></span>
+
+            <div class="review-slider">
+                <button class="rev-arrow prev" onclick="reviewNav(-1)" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="review-viewport">
+                    <div class="review-track" id="reviewTrack">
+                        <article class="review-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Nyari kampas rem sama oli buat harian jadi gampang banget. Deskripsinya jelas, packing aman, dan barang cepet sampai."</p>
+                            <div class="reviewer"><span class="avatar"><i class="fa-solid fa-user"></i></span><div><b>Dimas Pratama</b><small>Pengguna Motor Matic</small><em>Malang</em></div></div>
+                        </article>
+                        <article class="review-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Kualitas barangnya sesuai ekspektasi. Spesifikasi part-nya detail jadi nggak ragu pas mau ganti komponen sendiri di rumah."</p>
+                            <div class="reviewer"><span class="avatar"><i class="fa-solid fa-user"></i></span><div><b>Rizky Adriansyah</b><small>Rider Harian</small><em>Surabaya</em></div></div>
+                        </article>
+                        <article class="review-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Pilihan part-nya rapi dan alur belanjanya simpel. Cocok buat yang pengen cari kebutuhan motor tanpa buang banyak waktu."</p>
+                            <div class="reviewer"><span class="avatar"><i class="fa-solid fa-user"></i></span><div><b>Bagas Setiawan</b><small>Enthusiast Touring</small><em>Blitar</em></div></div>
+                        </article>
+                        <article class="review-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Admin ramah dan fast respon. Ditanya soal kecocokan part langsung dijawab lengkap, barang datang sesuai pesanan."</p>
+                            <div class="reviewer"><span class="avatar"><i class="fa-solid fa-user"></i></span><div><b>Fajar Nugroho</b><small>Pengguna Motor Sport</small><em>Sidoarjo</em></div></div>
+                        </article>
+                        <article class="review-card">
+                            <div class="stars">★★★★★</div>
+                            <p>"Aki dan busi yang saya beli awet, harga bersaing. Pengiriman juga aman, dibungkus tebal dan rapi."</p>
+                            <div class="reviewer"><span class="avatar"><i class="fa-solid fa-user"></i></span><div><b>Andre Wijaya</b><small>Mekanik Rumahan</small><em>Pasuruan</em></div></div>
+                        </article>
+                    </div>
+                </div>
+                <button class="rev-arrow next" onclick="reviewNav(1)" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 4. FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-newsletter">
+                <div class="newsletter-text">
+                    <h2>READY FOR THE NEXT RIDE</h2>
+                    <p>Langganan newsletter untuk info sparepart, produk baru, dan tips perawatan motor</p>
+                </div>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" id="newsletterEmail" placeholder="Masukkan email kamu.." required>
+                    <button type="submit">Join sekarang</button>
+                </form>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="beranda.html" class="brand-logo footer-logo">
+                        <span class="logo-rads">RAD'S</span>
+                        <span class="logo-garage">GARAGE</span>
+                        <span class="logo-sub">AUTOSHOP</span>
+                    </a>
+                    <p>Pusat belanja sparepart, aksesoris, dan kebutuhan perawatan motor terpercaya dengan spesifikasi transparan dan pengiriman aman ke seluruh Indonesia.</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://tiktok.com" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>PRODUCT</h4>
+                    <ul>
+                        <li><a href="produk.html?kategori=engine">Engine Parts</a></li>
+                        <li><a href="produk.html?kategori=oli">Oli & Cairan</a></li>
+                        <li><a href="produk.html?kategori=pengereman">Kaki-Kaki & Pengereman</a></li>
+                        <li><a href="produk.html?kategori=aksesoris">Aksesoris Modifikasi</a></li>
+                        <li><a href="produk.html?kategori=detailing">Perawatan & Detailing</a></li>
+                        <li><a href="produk.html?kategori=terlaris">Produk Terlaris</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>INFORMATION</h4>
+                    <ul>
+                        <li><a href="tentang.html">Tentang Rad's Garage</a></li>
+                        <li><a href="panduan.html">Panduan Kompatibilitas</a></li>
+                        <li><a href="cara-pesan.html">Cara Pemesanan</a></li>
+                        <li><a href="syarat.html">Syarat & Ketentuan</a></li>
+                        <li><a href="privasi.html">Kebijakan Privasi</a></li>
+                        <li><a href="retur.html">Kebijakan Non-Returnable</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>SERVICES</h4>
+                    <ul>
+                        <li><a href="konsultasi.html">Konsultasi Sparepart Cek</a></li>
+                        <li><a href="lacak-pesanan.html">Status Pesanan Standar</a></li>
+                        <li><a href="pengemasan.html">Pengemasan Aman</a></li>
+                        <li><a href="garansi.html">Garansi Kualitas Produk</a></li>
+                        <li><a href="bantuan.html">Bantuan & Pusat Resolusi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>CONTACTS</h4>
+                    <ul>
+                        <li><a href="https://wa.me/6281234567890" target="_blank">WhatsApp Admin</a></li>
+                        <li><a href="mailto:support@radsgarage.id">Email Support (support@radsgarage.id)</a></li>
+                        <li><span>Jam Operasional (Senin–Sabtu, 08.00–17.00 WIB)</span></li>
+                        <li><span>Lokasi (Malang, Jawa Timur)</span></li>
+                        <li><a href="kontak.html">Formulir Hubungi Kami</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Rad's Garage Autoshop. All rights reserved.</p>
+                <div class="payment-badges">
+                    <span>Dana</span>
+                    <span>Shopeepay</span>
+                    <span>Gopay</span>
+                    <span>Visa</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="guest beranda.js"></script>
+</body>
+</html>

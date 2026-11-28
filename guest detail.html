@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - Rad's Garage Autoshop</title>
+    <!-- Font Inter & Icon FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Menghubungkan ke CSS -->
+    <link rel="stylesheet" href="guest detail.css">
+</head>
+<body>
+
+<!-- ==================== 1. NAVBAR / HEADER ==================== -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <!-- Kiri: Logo -->
+            <a href="beranda.html" class="brand-logo">
+                <span class="logo-rads">RAD'S</span>
+                <span class="logo-garage">GARAGE</span>
+                <span class="logo-sub">AUTOSHOP</span>
+            </a>
+
+            <!-- Tengah: Menu Beranda & Produk (Diam di tempat) -->
+            <nav class="nav-links">
+                <a href="guest beranda.html">Beranda</a>
+                <a href="guest produk.html" class="active">Produk</a>
+            </nav>
+
+            <!-- Kanan: Search & Ikon -->
+            <div class="nav-actions">
+    <!-- 1. Search -->
+    <form class="search-box" id="navSearchBox" onsubmit="submitNavSearch(event)">
+        <button type="button" class="search-trigger" onclick="toggleSearch()" title="Cari Produk">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <input type="text" id="navSearchInput" placeholder="Ketik produk...">
+    </form>
+
+    <!-- 2. Keranjang -->
+    <a href="login.html" class="icon-btn" title="Keranjang">
+        <i class="fa-solid fa-bag-shopping"></i>
+    </a>
+
+    <!-- 3. Notifikasi (Cukup SATU di sini, lengkap dengan popup hover-nya) -->
+    <div class="notif-hover-wrapper">
+        <a href="login.html" class="icon-btn" title="Notifikasi" style="position: relative;">
+            <i class="fa-solid fa-bell"></i>
+        </a>
+    </div>
+
+    <!-- 4. Akun / User -->
+    <a href="login.html" class="icon-btn" title="Akun">
+        <i class="fa-solid fa-user"></i>
+    </a>
+    <!-- 5. Tombol Masuk / Get Started -->
+    <a href="login.html" class="btn-primary-nav">Masuk</a>
+
+</div>
+    </header>
+
+    <main class="container">
+        <!-- ==================== 2. DETAIL PRODUK ==================== -->
+        <section class="product-detail-section">
+            <!-- Kolom Kiri: Galeri Gambar -->
+            <div class="product-gallery">
+                <div class="main-image-box">
+                    <img id="mainProductImg" src="paket hemat cuci kendaraan motor mobil.webp" alt="Paket Hemat Cuci Kendaraan">
+                </div>
+                <div class="thumbnail-list">
+                    <img class="thumb active" src="paket hemat cuci kendaraan motor mobil.webp" onclick="changeImage(this)" alt="Thumb 1">
+                    <img class="thumb" src="paket hemat cuci kendaraan motor mobil ee.webp" onclick="changeImage(this)" alt="Thumb 2">
+                    <img class="thumb" src="eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.webp" onclick="changeImage(this)" alt="Thumb 3">
+                </div>
+            </div>
+
+            <!-- Kolom Tengah: Info & Deskripsi -->
+            <div class="product-info">
+                <h1 class="product-title">PAKET HEMAT CUCI KENDARAAN MOTOR/MOBIL POLES BODY KASAR...</h1>
+                
+                <div class="price-rating-row">
+                    <div class="product-price" id="displayPrice">Rp. 11.500 - Rp. 30.000</div>
+                    <div class="rating-summary-pill">
+                        <span class="badge-star"><i class="fa-solid fa-star"></i> 4.9 (33)</span>
+                        <span class="sold-text">60 terjual</span>
+                    </div>
+                </div>
+
+                <!-- Pilihan Varian -->
+                <div class="variant-box">
+                    <p class="variant-label">Pilih Varian: <strong id="selectedVariantName">Standar</strong></p>
+                    <div class="variant-buttons">
+                        <button class="variant-btn active" data-name="Standar" data-price="11500" data-stock="133" onclick="selectVariant(this)">
+                            <img src="varian standar.webp" alt=""> Standar
+                        </button>
+                        <button class="variant-btn" data-name="Premium" data-price="19500" data-stock="84" onclick="selectVariant(this)">
+                            <img src="varian premium.webp" alt=""> Premium
+                        </button>
+                        <button class="variant-btn" data-name="Ultimate" data-price="30000" data-stock="42" onclick="selectVariant(this)">
+                            <img src="paket hemat cuci kendaraan motor mobil.webp" alt=""> Ultimate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Detail Produk -->
+                <div class="detail-tabs">
+                    <span class="tab-active">Detail Produk</span>
+                </div>
+                <div class="description-card">
+                    <p><strong>PAKET HEMAT CUCI KENDARAAN MOTOR/MOBIL</strong></p>
+                    <br>
+                    <p>Isi Paket (Varian Lengkap) :</p>
+                    <ul>
+                        <li>1x Spons Cuci Motor - Lembut, Tidak Merusak Cat</li>
+                        <li>1x Lap Microfiber - Menyerap air, Anti Gores, Halus</li>
+                        <li>1x Poles Body Kasar - Menghitamkan body kasar yang kusam, Menghitamkan roda</li>
+                        <li>1x Kuas Pembersih - cocok untuk sela-sela kecil seperti dashboard, velg, emblem, dan bagian detail lainnya</li>
+                    </ul>
+                    <br>
+                    <p>Keunggulan Produk :</p>
+                    <ul>
+                        <li>- Hemat biaya, semua kebutuhan cuci motor/mobil dalam 1 paket</li>
+                        <li>- Bahan lembut & aman untuk cat kendaraan</li>
+                        <li>- Praktis & mudah digunakan, cocok untuk pemakaian sehari-hari</li>
+                        <li>- Bisa dipakai untuk motor, mobil, helm, hingga perabot rumah</li>
+                    </ul>
+                    <br>
+                    <p>Cocok Untuk :</p>
+                    <ul>
+                        <li>- Cuci motor harian</li>
+                        <li>- Perawatan mobil di rumah</li>
+                        <li>- Pembersih helm & aksesoris</li>
+                        <li>- Peralatan rumah tangga</li>
+                    </ul>
+                    <br>
+                    <p>Setiap paket akan mendapatkan 1x Sticker Rad's Garage!</p>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Kartu Atur Jumlah & Checkout -->
+            <aside class="order-sidebar">
+                <div class="quantity-card">
+                    <h3>Atur jumlah</h3>
+                    <div class="selected-variant-preview">
+                        <img src="varian standar.webp" alt="Varian">
+                        <span id="sidebarVariantText">Varian Standar</span>
+                    </div>
+
+                    <div class="qty-control-row">
+                        <div class="qty-stepper">
+                            <button type="button" onclick="updateQty(-1)">-</button>
+                            <input type="text" id="qtyInput" value="1" readonly>
+                            <button type="button" onclick="updateQty(1)">+</button>
+                        </div>
+                        <span class="stock-info">Sisa Stok: <strong id="stockDisplay">133</strong></span>
+                    </div>
+
+                    <div class="subtotal-box">
+                        <span class="old-price" id="originalPriceText">Rp. 15.000</span>
+                        <div class="subtotal-row">
+                            <span>Subtotal</span>
+                            <strong id="subtotalDisplay">Rp. 11.500</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol diarahkan ke halaman lain -->
+                <a href="login.html" class="btn-outline-cart" onclick="simpanKeKeranjang(event)">Tambah ke Keranjang</a>
+                <a href="login.html" class="btn-solid-buy" onclick="beliSekarang(event)">Beli Sekarang</a>
+            </aside>
+        </section>
+
+        <!-- ==================== 3. ULASAN PEMBELI (RATING) ==================== -->
+        <section class="reviews-section">
+            <h2 class="section-heading">ULASAN PEMBELI</h2>
+
+            <!-- Banner Biru Rating Keseluruhan -->
+            <div class="rating-banner">
+                <div class="rating-score-box">
+                    <div class="big-score"><i class="fa-solid fa-star"></i> 4.9<span>/5.0</span></div>
+                    <p>60 Terjual</p>
+                </div>
+                <div class="rating-bars-grid">
+                    <div class="bar-item">
+                        <span class="stars">★★★★★</span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 92%;"></div></div>
+                    </div>
+                    <div class="bar-item">
+                        <span class="stars">★★</span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 5%;"></div></div>
+                    </div>
+                    <div class="bar-item">
+                        <span class="stars">★★★★</span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 15%;"></div></div>
+                    </div>
+                    <div class="bar-item">
+                        <span class="stars">★</span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 2%;"></div></div>
+                    </div>
+                    <div class="bar-item">
+                        <span class="stars">★★★</span>
+                        <div class="progress-track"><div class="progress-fill" style="width: 8%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Tulis Ulasan -->
+            <form class="write-review-bar" onsubmit="submitReview(event)">
+                <!-- Bintang Interaktif (Bisa diklik 1-5) -->
+                <div class="star-picker" id="starPicker">
+                    <i class="fa-solid fa-star active" data-rating="1" onclick="setRating(1)"></i>
+                    <i class="fa-solid fa-star active" data-rating="2" onclick="setRating(2)"></i>
+                    <i class="fa-solid fa-star active" data-rating="3" onclick="setRating(3)"></i>
+                    <i class="fa-solid fa-star active" data-rating="4" onclick="setRating(4)"></i>
+                    <i class="fa-solid fa-star active" data-rating="5" onclick="setRating(5)"></i>
+                </div>
+
+                <!-- Kotak Input Kapsul -->
+                <input type="text" id="reviewInput" placeholder="Tulis ulasan pengalamanmu menggunakan produk ini..." required>
+
+                <!-- Tombol Kirim Pesawat Kertas -->
+                <button type="submit" class="send-review-btn" title="Kirim Ulasan">
+                    <a href="login.html" class="fa-regular fa-paper-plane"></a>
+                </button>
+
+                <!-- Avatar Profil Pengguna -->
+                <div class="user-review-avatar" title="Profil Anda">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </form>
+
+            <!-- Daftar Ulasan -->
+            <div class="review-list" id="reviewList">
+                  <!-- Ulasan 1 -->
+                <article class="review-item">
+                    <div class="reviewer-avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="review-content">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-meta">2026-07-20 19:04 | Variasi: Standar</p>
+                        <p class="review-sub">Kualitas: padat | Cocok Untuk: perawatan motor harian</p>
+                        <p class="review-text">Paket hemat aku co jam 1 jam 4 sore udah sampai, cepet banget datangnya g sampai setengah hari, dan paket sampai rumah langsung bongkar dan cuci motor. Busanya lembut dan poles body kasarnya bikin hitam lagi.</p>
+                        <div class="review-photos">
+                            <img src="ulasan 1.webp" alt="Foto Ulasan">
+                            <img src="ulasan 2.webp" alt="Foto Ulasan">
+                            <img src="ulasan 3.webp" alt="Foto Ulasan">
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Ulasan 2 -->
+                <article class="review-item">
+                    <div class="reviewer-avatar"><i class="fa-solid fa-user"></i></div>
+                    <div class="review-content">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-meta">2025-12-02 10:39 | Variasi: Premium</p>
+                        <p class="review-sub">Kompatibilitas: cocok semua mobil & motor | Durabilitas: kokoh fleksibel</p>
+                        <p class="review-text">Sesuai deskripsi, lengkap bonus sticker juga. Terimakasih Rad's Garage!</p>
+                        <div class="review-photos">
+                            <img src="ulasan 4.webp" alt="Foto Ulasan">
+                            <img src="ulasan 5.webp" alt="Foto Ulasan">
+                            <img src="ulasan 6.webp" alt="Foto Ulasan">
+                        </div>
+                    </div>
+                </article>
+                <!-- Wadah Ulasan Tambahan (Awalnya Tersembunyi) -->
+                    <div id="extraReviews" class="hidden-reviews">
+                        <!-- Ulasan 3 -->
+                        <div class="review-item">
+                            <div class="review-header">
+                                <strong>Rizky Ramadhan</strong>
+                                <span class="review-stars">★★★★★</span>
+                            </div>
+                            <p class="review-text">Mantap jiwa! Bahan tebal dan kokoh, harga bersahabat buat kantong pelajar.</p>
+                        </div>
+
+                        <!-- Ulasan 4 -->
+                        <div class="review-item">
+                            <div class="review-header">
+                                <strong>Dimas Wahyu</strong>
+                                <span class="review-stars">★★★★☆</span>
+                            </div>
+                            <p class="review-text">Kualitas oke punya, adminnya juga fast response pas ditanya soal kecocokan motor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Lihat Lainnya (Ubah menjadi button agar tidak pindah halaman) -->
+                <div class="review-more-wrapper">
+                    <button type="button" class="btn-lihat-lainnya" onclick="toggleUlasanLainnya(this)">
+                        Lihat Lainnya <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. REKOMENDASI (LAINNYA DI TOKO INI) ==================== -->
+        <section class="recommendations-section">
+            <h2 class="section-heading-normal">Lainnya di toko ini</h2>
+
+            <div class="product-grid">
+                <!-- Kartu Produk 1 -->
+                <a href="guest produk.html?produk=paket-cuci" class="product-card">
+                    <div class="card-img"><img src="paket hemat cuci kendaraan motor mobil.webp" alt="Produk"></div>
+                    <div class="card-body">
+                        <h3>PAKET HEMAT CUCI KENDARAAN MOTOR/MOBIL..</h3>
+                        <p class="card-price">Rp. 11.500</p>
+                        <div class="card-meta"><span class="star-pill">★ 4.9 (33)</span> <span>60 terjual</span></div>
+                    </div>
+                </a>
+
+                <!-- Kartu Produk 2 -->
+                <a href="guest produk.html?produk=mudguard" class="product-card">
+                    <div class="card-img"><img src="mudguard.webp" alt="Produk"></div>
+                    <div class="card-body">
+                        <h3>Mudguard 34x24 cm READY STOCK Universal Karpet...</h3>
+                        <p class="card-price">Rp. 42.500</p>
+                        <div class="card-meta"><span class="star-pill">★ 4.8 (5.2)</span> <span>224 terjual</span></div>
+                    </div>
+                </a>
+
+                <!-- Kartu Produk 3 -->
+                <a href="guest produk.html?produk=tali-pengikat" class="product-card">
+                    <div class="card-img"><img src="tali pengikat.webp" alt="Produk"></div>
+                    <div class="card-body">
+                        <h3>Tali Pengikat Elastis 1 Meter - Tahan Gesekan, Mudah Diun..</h3>
+                        <p class="card-price">Rp. 4.826</p>
+                        <div class="card-meta"><span class="star-pill">★ 4.5 (2)</span> <span>16 terjual</span></div>
+                    </div>
+                </a>
+
+                <!-- Kartu Produk 4 -->
+                <a href="guest produk.html?produk=lap-microfiber" class="product-card">
+                    <div class="card-img"><img src="Lap microfiber.webp" alt="Produk"></div>
+                    <div class="card-body">
+                        <h3>Lap Microfiber Edgeless 40x40 cm PREMIUM! - Daya Serap..</h3>
+                        <p class="card-price">Rp. 8.000</p>
+                        <div class="card-meta"><span class="star-pill">★ 4.9 (15)</span> <span>71 terjual</span></div>
+                    </div>
+                </a>
+
+                <!-- Kartu Produk 5 -->
+                <a href="guest produk.html?produk=gantungan-barang" class="product-card">
+                    <div class="card-img"><img src="gantungan plastik.webp" alt="Produk"></div>
+                    <div class="card-body">
+                        <h3>Gantungan Barang Motor Universal Model Kupu..</h3>
+                        <p class="card-price">Rp. 17.000</p>
+                        <div class="card-meta"><span class="star-pill">★ 5.0 (92)</span> <span>184 terjual</span></div>
+                    </div>
+                </a>
+
+                <!-- Kartu Produk 6 -->
+                <a href="guest produk.html?produk=tambal-ban" class="product-card">
+                    <div class="card-img"><img src="alat ban tubles.jpg" alt="Produk"></div>
+                    <div class="card-body">
+                        <h3>Alat Tambal Ban Tubeless - Tyre Repair Kit Tubles Penam..</h3>
+                        <p class="card-price">Rp. 19.888</p>
+                        <div class="card-meta"><span class="star-pill">★ 5.0 (23)</span> <span>48 terjual</span></div>
+                    </div>
+                </a>
+
+                <!-- Kartu Produk 7 -->
+                <a href="guest produk.html?produk=frame-plat" class="product-card">
+                    <div class="card-img"><img src="frameplat plus baut.webp" alt="Produk"></div>
+                    <div class="card-body">
+                        <h3>(Frame Plat + BAUT) Dudukan Plat Nomor Motor</h3>
+                        <p class="card-price">Rp. 18.900 - Rp. 23.600</p>
+                        <div class="card-meta"><span class="star-pill">★ 5.0 (73)</span> <span>170 terjual</span></div>
+                    </div>
+                </a>
+
+                <!-- Kartu Produk 8 -->
+                <a href="guest produk.html?produk=klip-rivet" class="product-card">
+                    <div class="card-img"><img src="Klip Body Rivet M6 15pcs Universal.webp" alt="Produk"></div>
+                    <div class="card-body">
+                        <h3>Klip Body Rivet M6 15pcs Universal Honda / Yamaha</h3>
+                        <p class="card-price">Rp. 1.500 - Rp. 10.000</p>
+                        <div class="card-meta"><span class="star-pill">★ 4.6 (7)</span> <span>12 terjual</span></div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="center-action">
+                <a href="guest produk.html" class="btn-see-more-box">Liat Lainnya</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 4. FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-newsletter">
+                <div class="newsletter-text">
+                    <h2>READY FOR THE NEXT RIDE</h2>
+                    <p>Langganan newsletter untuk info sparepart, produk baru, dan tips perawatan motor</p>
+                </div>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" id="newsletterEmail" placeholder="Masukkan email kamu.." required>
+                    <button type="submit">Join sekarang</button>
+                </form>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="beranda.html" class="brand-logo footer-logo">
+                        <span class="logo-rads">RAD'S</span>
+                        <span class="logo-garage">GARAGE</span>
+                        <span class="logo-sub">AUTOSHOP</span>
+                    </a>
+                    <p>Pusat belanja sparepart, aksesoris, dan kebutuhan perawatan motor terpercaya dengan spesifikasi transparan dan pengiriman aman ke seluruh Indonesia.</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="https://tiktok.com" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>PRODUCT</h4>
+                    <ul>
+                        <li><a href="produk.html?kategori=engine">Engine Parts</a></li>
+                        <li><a href="produk.html?kategori=oli">Oli & Cairan</a></li>
+                        <li><a href="produk.html?kategori=pengereman">Kaki-Kaki & Pengereman</a></li>
+                        <li><a href="produk.html?kategori=aksesoris">Aksesoris Modifikasi</a></li>
+                        <li><a href="produk.html?kategori=detailing">Perawatan & Detailing</a></li>
+                        <li><a href="produk.html?kategori=terlaris">Produk Terlaris</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>INFORMATION</h4>
+                    <ul>
+                        <li><a href="tentang.html">Tentang Rad's Garage</a></li>
+                        <li><a href="panduan.html">Panduan Kompatibilitas</a></li>
+                        <li><a href="cara-pesan.html">Cara Pemesanan</a></li>
+                        <li><a href="syarat.html">Syarat & Ketentuan</a></li>
+                        <li><a href="privasi.html">Kebijakan Privasi</a></li>
+                        <li><a href="retur.html">Kebijakan Non-Returnable</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>SERVICES</h4>
+                    <ul>
+                        <li><a href="konsultasi.html">Konsultasi Sparepart Cek</a></li>
+                        <li><a href="lacak-pesanan.html">Status Pesanan Standar</a></li>
+                        <li><a href="pengemasan.html">Pengemasan Aman</a></li>
+                        <li><a href="garansi.html">Garansi Kualitas Produk</a></li>
+                        <li><a href="bantuan.html">Bantuan & Pusat Resolusi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>CONTACTS</h4>
+                    <ul>
+                        <li><a href="https://wa.me/6281234567890" target="_blank">WhatsApp Admin</a></li>
+                        <li><a href="mailto:support@radsgarage.id">Email Support (support@radsgarage.id)</a></li>
+                        <li><span>Jam Operasional (Senin–Sabtu, 08.00–17.00 WIB)</span></li>
+                        <li><span>Lokasi (Malang, Jawa Timur)</span></li>
+                        <li><a href="kontak.html">Formulir Hubungi Kami</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Rad's Garage Autoshop. All rights reserved.</p>
+                <div class="payment-badges">
+                    <span>Dana</span>
+                    <span>Shopeepay</span>
+                    <span>Gopay</span>
+                    <span>Visa</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Menghubungkan ke JavaScript -->
+    <script src="guest detail.js"></script>
+</body>
+</html>
